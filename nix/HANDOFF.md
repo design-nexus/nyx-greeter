@@ -1,12 +1,12 @@
 # Packaging Nyx Greeter for NyxOS
 
 For the session working on `nyx-packages` and `nyxos`. Nyx Greeter is pushed at
-`nyxos-project/nyx-greeter`; its build was tested on Arch, not yet under Nix, and it
+`design-nexus/nyx-greeter`; its build was tested on Arch, not yet under Nix, and it
 has only run against the fake greetd (`--demo`), never as the real login screen.
 
 ## nyx-packages
 
-1. `flake.nix` inputs: `nyx-greeter = { url = "github:nyxos-project/nyx-greeter"; flake = false; };`
+1. `flake.nix` inputs: `nyx-greeter = { url = "github:design-nexus/nyx-greeter"; flake = false; };`
    (`nyx-design` is already an input).
 2. Copy [nyx-greeter.nix](nyx-greeter.nix) to `pkgs/nyx-greeter.nix`, add
    `"nyx-greeter"` to the `fromSource` list in `pkgs/default.nix`, and pass

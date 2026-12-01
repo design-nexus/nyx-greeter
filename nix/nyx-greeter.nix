@@ -25,7 +25,7 @@ nyx.buildApp {
   '';
   meta = {
     description = "Nyx Greeter: the NyxOS login screen, for greetd";
-    homepage = "https://github.com/nyxos-project/nyx-greeter";
+    homepage = "https://github.com/design-nexus/nyx-greeter";
     mainProgram = "nyx-greeter";
   };
 }

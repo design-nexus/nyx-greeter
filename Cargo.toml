@@ -6,7 +6,7 @@ members = ["crates/nyx-greetd", "crates/nyx-greeter-core", "crates/nyx-signin-ui
 edition = "2024"
 license = "MIT"
 authors = ["Ken Smith"]
-repository = "https://github.com/nyxos-project/nyx-greeter"
+repository = "https://github.com/design-nexus/nyx-greeter"
 
 [workspace.dependencies]
 async-channel = "2"
