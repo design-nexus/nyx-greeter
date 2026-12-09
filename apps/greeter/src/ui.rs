@@ -312,7 +312,7 @@ fn build_card(g: &Rc<Greeter>, group: &gtk::Box, counter: &gtk::Box) -> Rc<Card>
     let card = gtk::Box::new(gtk::Orientation::Vertical, 10);
     card.add_css_class("card");
     card.set_halign(gtk::Align::Center);
-    card.set_size_request(360, -1);
+    card.set_size_request(320, -1);
     let style = Style::parse(&g.config.style).unwrap_or_default();
     let indicator = Indicator::new(style, Colours::of_theme(&g.config.theme));
     if matches!(style, Style::Circular | Style::Cyberpunk) {

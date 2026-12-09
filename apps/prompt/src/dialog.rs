@@ -398,19 +398,13 @@ fn build(app: &gtk::Application, req: Request, done: Done, demo: bool) {
     heading.set_xalign(0.0);
     headings.append(&heading);
 
-    let (head, more) = title(&req.message);
-    for text in [head, more] {
-        if !text.is_empty() {
-            let line = gtk::Label::new(Some(&text));
-            line.add_css_class("subtitle");
-            line.set_wrap(true);
-            line.set_max_width_chars(32);
-            line.set_xalign(0.0);
-            headings.append(&line);
-        }
-    }
-    header.append(&headings);
-    card.append(&header);
+    let (head, _) = title(&req.message);
+    let heading = gtk::Label::new(Some(&head));
+    heading.add_css_class("title");
+    heading.set_wrap(true);
+    heading.set_justify(gtk::Justification::Center);
+    heading.set_max_width_chars(34);
+    card.append(&heading);
 
     let user = req.users.first().cloned().unwrap_or_default();
     let form = gtk::Box::new(gtk::Orientation::Vertical, 6);
@@ -463,26 +457,6 @@ fn build(app: &gtk::Application, req: Request, done: Done, demo: bool) {
     footer.append(&cancel);
     footer.append(&ok);
     card.append(&footer);
-
-    if !req.action.is_empty() {
-        let details = gtk::Expander::new(Some("Request details"));
-        details.add_css_class("details");
-        let mut text = req.action.clone();
-        for (k, v) in &req.details {
-            if !k.starts_with("polkit.") {
-                text.push_str(&format!("\n{k}: {v}"));
-            }
-        }
-        let l = gtk::Label::new(Some(&text));
-        l.add_css_class("detail-text");
-        l.set_selectable(true);
-        l.set_wrap(true);
-        l.set_wrap_mode(gtk::pango::WrapMode::WordChar);
-        l.set_max_width_chars(38);
-        l.set_xalign(0.0);
-        details.set_child(Some(&l));
-        card.append(&details);
-    }
 
     w.set_child(Some(&backdrop));
     let d = Rc::new(Dialog {

@@ -6,13 +6,16 @@ window.nyx-prompt {
   font-family: "Inter", sans-serif;
 }
 
-.nyx-prompt .backdrop {
-  background-color: alpha(@theme_shadow, 0.56);
-  padding: 24px;
+.backdrop {
+  background-color: alpha(black, 0.34);
 }
 
-.nyx-prompt.demo .backdrop {
-  background-color: transparent;
+.card {
+  background-color: alpha(@theme_card, 0.72);
+  border: 1px solid alpha(@theme_text, 0.14);
+  border-radius: 16px;
+  padding: 28px 28px 20px;
+  box-shadow: 0 20px 56px alpha(black, 0.42);
 }
 
 .nyx-prompt .card {
@@ -42,10 +45,17 @@ window.nyx-prompt {
   color: @theme_text;
 }
 
-.nyx-prompt .subtitle,
-.nyx-prompt .account,
-.nyx-prompt .status,
-.nyx-prompt .details {
+.avatar-image {
+  border-radius: 999px;
+}
+
+.title {
+  font-size: 1.15em;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.who {
   color: @theme_dim_text;
   font-size: 0.92em;
 }
@@ -107,22 +117,8 @@ window.nyx-prompt .footer button {
   outline: none;
 }
 
-window.nyx-prompt .footer button.flat {
-  background: transparent;
-  border: 1px solid transparent;
-  color: @theme_dim_text;
-}
-
-window.nyx-prompt .footer button.flat:hover {
-  background: alpha(@theme_text, 0.07);
-  color: @theme_text;
-}
-
-window.nyx-prompt .footer button.suggested-action {
-  background: @theme_accent;
-  border: 1px solid transparent;
-  color: @theme_on_accent;
-  font-weight: 600;
+.shake {
+  animation: shake 0.4s ease-in-out;
 }
 
 window.nyx-prompt .footer button.suggested-action:hover {
