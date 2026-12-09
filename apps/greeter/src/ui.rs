@@ -621,13 +621,13 @@ fn on_event(g: &Rc<Greeter>, e: Event) {
                 let group = c.group.clone();
                 glib::timeout_add_local_once(FADE_AFTER, move || group.add_css_class("leaving"));
             }
-            let mut cmd = vec![
-                "/bin/sh".to_string(),
-                "-c".to_string(),
-                r#"printf '\033[?25l\033[2J\033[H' 2>/dev/null || true; if command -v systemd-cat >/dev/null 2>&1; then exec systemd-cat -t nyx-session -- "$@"; else exec "$@" >/dev/null 2>&1; fi"#.to_string(),
-                "nyx-session".to_string(),
-            ];
-            cmd.extend(s.cmd.clone());
+            let cmd = if std::path::Path::new("/run/current-system/sw/bin/nyx-session-exec").is_file() {
+                let mut wrapped = vec!["/run/current-system/sw/bin/nyx-session-exec".to_string()];
+                wrapped.extend(s.cmd.clone());
+                wrapped
+            } else {
+                s.cmd.clone()
+            };
             let _ = g.tx.send(Command::Start { cmd, env: s.env() });
         }
         Event::Started => {
