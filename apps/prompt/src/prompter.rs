@@ -85,7 +85,15 @@ fn parse_props(v: &glib::Variant) -> HashMap<String, glib::Variant> {
 }
 
 fn empty_props() -> glib::Variant {
-    glib::Variant::array_from_iter::<(String, glib::Variant)>(std::iter::empty())
+    glib::VariantDict::new(None).end()
+}
+
+fn prompt_ready_args(reply: &str, exchange: &str) -> glib::Variant {
+    glib::Variant::tuple_from_iter([
+        reply.to_variant(),
+        empty_props(),
+        exchange.to_variant(),
+    ])
 }
 
 fn call_callback(sender: &str, callback: &str, method: &str, args: glib::Variant) {
@@ -248,7 +256,7 @@ fn show_next(app: &gtk::Application) {
             match res {
                 Ok((sender, enc)) => {
                     finish_active_ui();
-                    call_callback(&sender, &cb_submit, "PromptReady", ("yes", empty_props(), enc).to_variant());
+                    call_callback(&sender, &cb_submit, "PromptReady", prompt_ready_args("yes", &enc));
                 }
                 Err(err) => {
                     st_s.set_text(&err);
@@ -261,7 +269,7 @@ fn show_next(app: &gtk::Application) {
             let sender = SESSIONS.with(|s| s.borrow().get(&cb_submit).map(|x| x.sender.clone()));
             finish_active_ui();
             if let Some(sender) = sender {
-                call_callback(&sender, &cb_submit, "PromptReady", ("yes", empty_props(), "").to_variant());
+                call_callback(&sender, &cb_submit, "PromptReady", prompt_ready_args("yes", ""));
             }
         };
         let _ = reply_exchange;
@@ -274,7 +282,7 @@ fn show_next(app: &gtk::Application) {
         let sender = SESSIONS.with(|s| s.borrow().get(&cb_cancel).map(|x| x.sender.clone()));
         finish_active_ui();
         if let Some(sender) = sender {
-            call_callback(&sender, &cb_cancel, "PromptReady", ("no", empty_props(), "").to_variant());
+            call_callback(&sender, &cb_cancel, "PromptReady", prompt_ready_args("no", ""));
         }
         show_next(&app_c);
     });
@@ -334,7 +342,7 @@ pub fn register(app: &gtk::Application) -> Result<(), String> {
                                 );
                             });
                             invocation.return_value(None);
-                            call_callback(&sender, &callback, "PromptReady", ("", empty_props(), "").to_variant());
+                            call_callback(&sender, &callback, "PromptReady", prompt_ready_args("", ""));
                         }
                         Err(e) => {
                             invocation.return_error(gio::IOErrorEnum::Failed, &e);
@@ -384,4 +392,17 @@ pub fn register(app: &gtk::Application) -> Result<(), String> {
     std::mem::forget(owner_id);
     BUS.with(|b| *b.borrow_mut() = Some(bus));
     Ok(())
+}
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dbus_signatures_match_gcr_prompter() {
+        assert_eq!(empty_props().type_().as_str(), "a{sv}");
+        assert_eq!(prompt_ready_args("yes", "ex").type_().as_str(), "(sa{sv}s)");
+        assert_eq!(().to_variant().type_().as_str(), "()");
+    }
 }
