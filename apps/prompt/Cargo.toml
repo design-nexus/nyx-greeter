@@ -8,8 +8,16 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+aes = "0.8"
 async-channel.workspace = true
+base64 = "0.22"
+cbc = { version = "0.1", features = ["alloc"] }
+getrandom = "0.2"
 gtk.workspace = true
 gtk4-layer-shell.workspace = true
+hkdf = "0.12"
+num-bigint-dig = "0.8"
 nyx-signin-ui = { path = "../../crates/nyx-signin-ui" }
 nyx-theme.workspace = true
+sha2 = "0.10"
+zeroize = "1"

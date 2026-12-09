@@ -324,11 +324,11 @@ fn submit(d: &Rc<Dialog>) {
 
 /// The prompt's window: over everything on the focused screen, or for `--demo` a normal
 /// window.
-fn window(app: &gtk::Application, demo: bool) -> gtk::Window {
+pub(crate) fn overlay_window(app: &gtk::Application, title: &str, demo: bool) -> gtk::Window {
     let w = gtk::Window::new();
     w.set_application(Some(app));
     w.add_css_class("nyx-prompt");
-    w.set_title(Some("Administrator approval"));
+    w.set_title(Some(title));
     if demo {
         w.set_decorated(false);
         w.add_css_class("demo");
@@ -344,6 +344,10 @@ fn window(app: &gtk::Application, demo: bool) -> gtk::Window {
         w.set_keyboard_mode(KeyboardMode::Exclusive);
     }
     w
+}
+
+fn window(app: &gtk::Application, demo: bool) -> gtk::Window {
+    overlay_window(app, "Administrator approval", demo)
 }
 
 pub fn show(app: &gtk::Application, req: Request, done: impl FnOnce(Request, bool) + 'static) {
