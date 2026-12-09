@@ -154,10 +154,11 @@ fn show_next(app: &gtk::Application) {
     backdrop.add_css_class("backdrop");
     let card = gtk::Box::new(gtk::Orientation::Vertical, 16);
     card.add_css_class("card");
+    card.add_css_class("dialog-card");
     card.set_halign(gtk::Align::Center);
     card.set_valign(gtk::Align::Center);
     card.set_vexpand(true);
-    card.set_size_request(360, -1);
+    card.set_size_request(380, -1);
     backdrop.append(&card);
 
     let header = gtk::Box::new(gtk::Orientation::Horizontal, 12);
@@ -224,6 +225,7 @@ fn show_next(app: &gtk::Application) {
     footer.add_css_class("footer");
     footer.set_halign(gtk::Align::End);
     let cancel = gtk::Button::with_label(&cancel_label);
+    cancel.add_css_class("flat");
     let ok = gtk::Button::with_label(&ok_label);
     ok.add_css_class("suggested-action");
     footer.append(&cancel);

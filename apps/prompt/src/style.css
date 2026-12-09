@@ -1,10 +1,13 @@
+/* Nyx Prompt: Nyx Design 2.0 overlay dialog (solid popover card, Inter, accent CTA). */
+
 window.nyx-prompt {
   background: transparent;
   color: @theme_text;
+  font-family: "Inter", sans-serif;
 }
 
 .nyx-prompt .backdrop {
-  background-color: alpha(black, 0.26);
+  background-color: alpha(@theme_shadow, 0.56);
   padding: 24px;
 }
 
@@ -13,28 +16,30 @@ window.nyx-prompt {
 }
 
 .nyx-prompt .card {
-  background-color: @theme_card;
-  border: 1px solid @hairline;
-  border-radius: 19px;
-  padding: 22px;
-  box-shadow: 0 9px 27px alpha(black, 0.36);
+  background-color: @theme_popover;
+  border: 1px solid alpha(@theme_text, 0.08);
+  border-radius: var(--nyx-radius-dialog, 15px);
+  padding: 20px 22px 18px;
+  box-shadow: 0 24px 60px alpha(@theme_shadow, 0.6);
 }
 
 .nyx-prompt .badge {
-  min-width: 38px;
-  min-height: 38px;
-  border-radius: 12px;
-  background-color: alpha(@theme_accent, 0.15);
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 9px;
+  background-color: alpha(@theme_accent, 0.12);
+  border: 1px solid alpha(@theme_accent, 0.28);
   color: @theme_accent;
 }
 
 .nyx-prompt .badge image {
-  margin: 0 10px;
+  margin: 0 9px;
 }
 
 .nyx-prompt .title {
-  font-size: 1.12em;
-  font-weight: 700;
+  font-size: 1.08em;
+  font-weight: 600;
+  color: @theme_text;
 }
 
 .nyx-prompt .subtitle,
@@ -49,13 +54,40 @@ window.nyx-prompt {
   padding-left: 2px;
 }
 
-.nyx-prompt .password {
-  min-height: 42px;
-  border-radius: 11px;
+window.nyx-prompt entry.password,
+window.nyx-prompt passwordentry.password {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: var(--nyx-radius-small, 7px);
+  background: mix(@theme_bg, @theme_popover, 0.35);
+  color: @theme_text;
+  border: 1px solid alpha(@theme_text, 0.09);
+  box-shadow: none;
+  outline: none;
+  transition: border-color 120ms ease, background-color 120ms ease;
 }
 
-.nyx-prompt .password.error {
+window.nyx-prompt entry.password:focus-within,
+window.nyx-prompt passwordentry.password:focus-within {
+  background: mix(@theme_bg, @theme_popover, 0.2);
+  border-color: alpha(@theme_accent, 0.7);
+  box-shadow: none;
+  outline: none;
+}
+
+window.nyx-prompt entry.password.error,
+window.nyx-prompt passwordentry.password.error {
   border-color: @theme_danger;
+}
+
+window.nyx-prompt passwordentry.password > text,
+window.nyx-prompt entry.password > text {
+  color: @theme_text;
+  caret-color: @theme_accent;
+}
+
+window.nyx-prompt passwordentry.password > image {
+  color: @theme_dim_text;
 }
 
 .nyx-prompt .status.error {
@@ -66,13 +98,43 @@ window.nyx-prompt {
   font-size: 0.9em;
 }
 
-.nyx-prompt .footer button {
+window.nyx-prompt .footer button {
   min-height: 34px;
-  border-radius: 10px;
-  padding: 0 14px;
+  border-radius: var(--nyx-radius-small, 7px);
+  padding: 0 16px;
+  font-weight: 500;
+  box-shadow: none;
+  outline: none;
+}
+
+window.nyx-prompt .footer button.flat {
+  background: transparent;
+  border: 1px solid transparent;
+  color: @theme_dim_text;
+}
+
+window.nyx-prompt .footer button.flat:hover {
+  background: alpha(@theme_text, 0.07);
+  color: @theme_text;
+}
+
+window.nyx-prompt .footer button.suggested-action {
+  background: @theme_accent;
+  border: 1px solid transparent;
+  color: @theme_on_accent;
+  font-weight: 600;
+}
+
+window.nyx-prompt .footer button.suggested-action:hover {
+  background: mix(@theme_accent, white, 0.1);
+}
+
+window.nyx-prompt .footer button.suggested-action:disabled {
+  opacity: 0.45;
 }
 
 .nyx-prompt .detail-text {
-  font-family: monospace;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88em;
   margin-top: 7px;
 }

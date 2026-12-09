@@ -38,10 +38,11 @@ pub fn run(app: &gtk::Application, prompt: String, exit_code: Rc<Cell<u8>>) {
     backdrop.add_css_class("backdrop");
     let card = gtk::Box::new(gtk::Orientation::Vertical, 16);
     card.add_css_class("card");
+    card.add_css_class("dialog-card");
     card.set_halign(gtk::Align::Center);
     card.set_valign(gtk::Align::Center);
     card.set_vexpand(true);
-    card.set_size_request(360, -1);
+    card.set_size_request(380, -1);
     backdrop.append(&card);
 
     let header = gtk::Box::new(gtk::Orientation::Horizontal, 12);
@@ -107,6 +108,7 @@ pub fn run(app: &gtk::Application, prompt: String, exit_code: Rc<Cell<u8>>) {
 
     if !matches!(kind, Kind::Info) {
         let cancel = gtk::Button::with_label("Cancel");
+        cancel.add_css_class("flat");
         let w_c = w.clone();
         let app_c = app.clone();
         let code_c = exit_code.clone();
