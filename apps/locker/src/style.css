@@ -17,12 +17,12 @@ window.nyx-locker {
   color: alpha(@theme_text, 0.75);
 }
 
+/* Cardless: the ring, name and choices sit on the wallpaper; only the password field has a fill. */
 .card {
-  background-color: @theme_card;
-  border: 1px solid @hairline;
-  border-radius: 15px;
-  padding: 28px 32px 22px;
-  box-shadow: 0 12px 40px alpha(black, 0.45);
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
 }
 
 .initials {
@@ -52,6 +52,8 @@ entry.password {
   min-height: 40px;
   border-radius: 11px;
   font-size: 15px;
+  background-color: @theme_card;
+  border: 1px solid @hairline;
 }
 
 .status {

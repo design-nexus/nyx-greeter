@@ -359,7 +359,7 @@ fn window(l: &Rc<Locker>, demo: bool) -> gtk::Window {
     let card = gtk::Box::new(gtk::Orientation::Vertical, 10);
     card.add_css_class("card");
     card.set_halign(gtk::Align::Center);
-    card.set_size_request(360, -1);
+    card.set_size_request(320, -1);
     let name = full_name(&l.user);
     let who = gtk::Label::new(Some(&name));
     who.add_css_class("name");
